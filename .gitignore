@@ -1,0 +1,21 @@
+node_modules/
+.env*
+*.log
+*.pem
+*.key
+*.pfx
+*.zip
+*.exe
+*.asar
+*.local
+settings.json
+Cookies*
+Local State
+Partitions/
+dist/
+release/
+out/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

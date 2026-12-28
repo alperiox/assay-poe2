@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Assay</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-src 'none'; connect-src 'none'">
+<link rel="stylesheet" href="theme.css"></head><body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM9 12h6M9 16h4"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L10 14M9 5H4v15h15v-5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+<symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+</defs></svg>
+<header><img src="mark.png" alt=""><h1>Assay</h1><span class="badge">POE II &nbsp; / &nbsp; PRICE CHECK &nbsp; / &nbsp; 1.2.0</span>
+<div class="spacer"></div><span id="hot" title="The shortcut is registered only while Path of Exile 2 has focus">Standby</span>
+<kbd data-key>`</kbd></header>
+<main><aside>
+<section id="selectors"><label>League<input id="league" list="leagues" maxlength="95" spellcheck="false"><datalist id="leagues"><option>Conquerors of Wraeclast</option><option>HC Conquerors of Wraeclast</option><option>Standard</option><option>Hardcore</option><option>Early Access</option><option>HC Early Access</option></datalist></label>
+<label>Price in<select id="currency"><option value="All">All currencies</option><option>Exalted</option><option>Divine</option><option>Chaos</option></select></label></section>
+<form id="lookup"><input type="search" id="find" placeholder="Find currency, runes, essences…" aria-label="Find exchange item" spellcheck="false" list="exchangeList" maxlength="125"><datalist id="exchangeList"></datalist><button aria-label="Look up item"><svg><use href="#search"/></svg></button></form>
+<div class="scroll">
+<section id="item"><div class="eyebrow" id="kind">Item inspection</div><h2 id="name">No item selected</h2><div id="base"></div><div id="props"></div><div id="scout"></div></section>
+<section id="affixes"><div id="rates" hidden>
+<div class="line"><h3>Exchange value</h3><label>Qty <input id="qty" type="number" min="1" max="9999999" step="1" value="1"></label></div>
+<div id="quotes"></div><div id="stamp"></div>
+<div class="line" id="exchangeMode"><button id="bulkMode">Bulk exchange</button><button id="listMode">Listed items</button></div>
+</div><div id="equipment"><div class="line"><h3>Affixes <small id="total"></small></h3><button class="bare" id="reset" disabled><svg><use href="#reset-icon"/></svg> Reset</button></div>
+<div class="line modes"><span>Checked rolls</span><div id="bulk"></div></div>
+<div id="groups"></div></div>
+<div id="guide"><div><i>01</i><p>Hover the item without clicking it.</p></div><div><i>02</i><p>Tap <strong data-key>`</strong> to copy it and search.</p></div><div><i>03</i><p>Change a roll or uncheck an affix to broaden the results.</p></div><button id="sample">Try sample gloves</button></div>
+<div id="miss"></div>
+<details id="source" hidden><summary>Copied item text</summary><pre></pre></details>
+</section>
+</div>
+<footer>
+<button id="update" hidden></button><div id="message" role="status"></div>
+<div class="line toolbar"><button id="read" title="Read one item without running a search"><svg><use href="#copy"/></svg>Clipboard</button><button id="go" disabled><svg><use href="#search"/></svg><span>Search trade</span></button></div>
+<details id="settings"><summary>Preferences</summary><div class="prefs">
+<div class="keyrow"><span>Price check</span><button id="shortcut" title="Click to record a new shortcut">Change key</button><button id="grave" title="Backtick, usually below Escape">`</button><button id="space">Ctrl+Space</button></div>
+<p id="keyHelp">Choose a key not bound in the game. Hover without clicking.</p>
+<label><input type="checkbox" id="auto">Search automatically on <span data-key>`</span></label>
+<label><input type="checkbox" id="scoutOn">Get unique and exchange prices from PoE2Scout</label>
+<p><span data-key>`</span> replaces your clipboard. Closing the window keeps Assay in the tray. Right-click the tray icon to quit.</p>
+<div class="line"><button id="releases">GitHub releases ↗</button><button id="coffee" hidden>Buy me a coffee ↗</button></div>
+<p>This product is not affiliated with or endorsed by Grinding Gear Games.</p>
+</div></details></footer></aside>
+<div id="divider" title="Drag to resize"></div>
+<article><nav><svg><use href="#globe"/></svg><span id="origin">Official trade</span><div class="spacer"></div><button id="home">Trade home</button><button id="external" title="Open the search in your default browser" aria-label="Open in browser"><svg><use href="#out"/></svg></button></nav>
+<div id="stage"><canvas id="art"></canvas>
+<div id="welcome"><div class="eyebrow">Path of Exile II</div><h2 id="lead">Awaiting an item</h2>
+<div id="hint">Press <strong data-key>`</strong> over an item to compare listings.</div>
+<button id="enter">Open trade to sign in <span>→</span></button></div>
+</div></article></main>
+<script src="art.js"></script><script src="ui.js"></script></body></html>

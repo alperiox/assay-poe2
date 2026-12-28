@@ -1,0 +1,27 @@
+{
+  "name": "assay-poe2",
+  "version": "1.2.0",
+  "description": "Desktop price checker for Path of Exile 2",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test.js && node updates.test.js",
+    "package": "electron-packager . Assay --win32metadata.ProductName=Assay --platform=win32 --arch=x64 --icon=assay.ico --out=../release --overwrite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "productName": "Assay",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "electron": "^45.8.2"
+  },
+  "repository": "github:alperiox/assay-poe2"
+}
