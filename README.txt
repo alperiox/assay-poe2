@@ -1,8 +1,9 @@
-ASSAY    /    1.2.1    /    Windows x64
+ASSAY    /    1.3.0    /    Windows x64
 
 Run Assay.exe from the extracted folder. Keep all its files together. No Python, Node installation or administrator rights are required for this build. Close any older price checker first so it releases its shortcut. This local build is unsigned.
 
 GET STARTED
+Assay shows the tier and roll range when included in advanced item text. Max roll means the upper end of the displayed range. Combined stats show each contribution separately. For manual copies use Ctrl+Alt+C, then Clipboard.
 Choose your league. Trade home opens the official website in an isolated Electron session. You may need to verify or sign in separately. If the site or an identity provider does not accept an embedded browser, use the arrow at the upper right to open the search in your regular browser.
 
 Hover identified equipment, a currency stack or a rune in the English Path of Exile 2 client and tap the backtick key (`), normally just below Esc. Do not click or pick up the item. Preferences has one-click backtick and Ctrl+Space options. Click Change key, then press a combination to save it. Esc cancels. F1–F11 and backtick work alone. Use Ctrl, Shift or Alt with letters, digits or Space. Avoid game bindings such as WASD movement or Space for dodge. Windows shortcut checks cannot detect game actions. This replaces the clipboard with the advanced item text. Keep the pointer over the item while releasing the keys. The shortcut is registered while the game is in the foreground. Standby outside the game is normal. If another program has claimed the shortcut, copy with Ctrl+C and click Clipboard. Try sample gloves is an offline preview. Its data is illustrative.

@@ -63,8 +63,21 @@ function render(){
   const tag=text('em',g.label+(combined?' · total':''),g.label.toLowerCase())
   body.append(tag)
   for(const [j,m] of g.lines.entries()){
-    if(j)body.append(document.createElement('br'))
-    for(const part of m.text.split(/([+-]?\d+(?:\.\d+)?%?)/))body.append(/\d/.test(part)?text('strong',part):document.createTextNode(part))
+    const line=text('div','')
+    for(const part of m.text.split(/([+-]?\d+(?:\.\d+)?%?)/))line.append(/\d/.test(part)?text('strong',part):document.createTextNode(part))
+    body.append(line)
+    for(const {tier,rolls,actual} of m.sources){
+      if(!tier&&!rolls.length&&!combined)continue
+      const info=text('div','','rollmeta')
+      if(tier)info.append(text('b','T'+tier))
+      if(combined)info.append(text('span',actual+(rolls[0]?.unit||'')))
+      if(rolls.length){
+        info.append(text('span','Range '+rolls.map(r=>r.min+'–'+r.max+r.unit).join(' / ')))
+        if(rolls.every(r=>Number(r.actual)===Number(r.max)&&Number(r.max)>Number(r.min)))
+          info.append(text('b','Max roll'))
+      }
+      line.append(info)
+    }
   }
   label.append(input,body)
   const sel=document.createElement('select');sel.setAttribute('aria-label','Roll for '+g.lines[0].text)

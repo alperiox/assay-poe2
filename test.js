@@ -28,3 +28,13 @@ assert.deepEqual(decode(link(parse(exchange.lookup('Exalted Orb')),'Standard','A
 assert.equal(parse('Item Class: Uncut Gems\nRarity: Currency\nUncut Skill Gem\n--------\nLevel: 10').tag,'uncut-skill-gem-10')
 for (const name of exchange.names)assert(parse(exchange.lookup(name)).exchange,name)
 console.log('Currency, rune, uncut gem, stack and exchange query checks passed for '+exchange.names.length+' catalog items')
+
+const staff=parse('Item Class: Staves\nRarity: Rare\nTest\nAshen Staff\n--------\nItem Level: 80\n--------\n{ Prefix Modifier "Ruthless" (Tier: 2) }\nGain 52(49-54)% of Damage as Extra Cold Damage\n{ Prefix Modifier }\nAdds 5(1-5) to 82(62-89) Lightning Damage')
+assert.deepEqual(staff.groups[0].lines[0].sources,[{tier:'2',actual:'52',rolls:[{actual:'52',min:'49',max:'54',unit:'%'}]}])
+assert.deepEqual(decode(link(staff,'Standard','All',['≤','>'])).stats[0].filters.map(f=>f.value),[{max:52},{min:44}])
+const lightning=staff.groups[1].lines[0].sources[0]
+assert.equal(lightning.tier,null)
+assert.equal(lightning.rolls.length,2)
+assert.deepEqual(item.groups[1].lines[0].sources.map(s=>s.rolls[0].actual),['+24','+132'])
+assert.deepEqual(item.groups[3].lines[0].sources[0].rolls,[])
+console.log('Tiers, dual ranges, combined rolls and trade values passed')

@@ -13,6 +13,8 @@ A Windows desktop price checker for Path of Exile 2. Compare an item with offici
 3. Hover an English item in the game and tap the **backtick** key below Esc. Change it under **Preferences** if it conflicts with a game action.
 4. Uncheck an affix to remove it. Select **Any** to require the stat at any roll. Use **Search trade** to compare the results.
 
+Assay shows the tier and roll range when included in advanced item text. Max roll means the upper end of the displayed range. Combined stats show each contribution separately. For manual copies use Ctrl+Alt+C, then Clipboard.
+
 Try sample gloves to explore the filters without launching the game. You can also search exchange items by name or copy a stack to estimate its total value. Trade listings show asking prices. PoE2Scout estimates can lag the market.
 
 Closing the window hides Assay in the Windows notification area. Right-click the tray icon and select **Quit Assay** to exit.

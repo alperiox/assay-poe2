@@ -26,13 +26,14 @@ function parse(raw){
   const mods=[],seen=new Map(),miss=[]
   let level=false,group=0
   for(const part of parts){
-    let kind='explicit',label='Explicit',advanced=false
+    let kind='explicit',label='Explicit',advanced=false,tier=null
     for(let line of part.trim().split('\n')){
       line=line.trim()
       if(line.startsWith('Item Level:')){level=true;continue}
       if(!level||!line)continue
       if(line.startsWith('{')){
         group++;advanced=true
+        tier=line.match(/\bTier:\s*(\d+)/i)?.[1]||null
         const tag=line.toLowerCase()
         kind=['implicit','rune','enchant','fractured','desecrated','crafted'].find(x=>tag.includes(x))||'explicit'
         label=tag.includes('prefix')?'Prefix':tag.includes('suffix')?'Suffix':kind[0].toUpperCase()+kind.slice(1)
@@ -41,7 +42,14 @@ function parse(raw){
       if(/^(Note:|Corrupted|Mirrored|Unidentified|Sockets:|Requires:|Grants Skill:)/.test(line))continue
       const suffix=line.match(/ \((implicit|rune|enchant|fractured|desecrated|crafted|explicit)\)$/i)
       const k=suffix?suffix[1].toLowerCase():kind
-      const text=(suffix?line.slice(0,suffix.index):line).replace(/\([+-]?\d+(?:\.\d+)?(?:-[+-]?\d+(?:\.\d+)?)?\)/g,'').trim()
+      const stat=suffix?line.slice(0,suffix.index):line
+      const rolls=[]
+      const text=stat.replace(/([+-]?\d+(?:\.\d+)?)(%?)\s*\(([+-]?\d+(?:\.\d+)?)\s*[-–]\s*([+-]?\d+(?:\.\d+)?)\)(%?)/g,
+        (_,actual,before,min,max,after)=>{
+          const unit=before||after
+          rolls.push({actual,min,max,unit})
+          return actual+unit
+        }).replace(/\([+-]?\d+(?:\.\d+)?(?:-[+-]?\d+(?:\.\d+)?)?\)/g,'').trim()
       const nums=text.match(number)||[],key=k+' '+text.toLowerCase().replace(number,'#')
       const entry=Object.hasOwn(stats,scope+' '+key)?stats[scope+' '+key]:stats[key]
       if(!entry){miss.push(line);continue}
@@ -49,17 +57,19 @@ function parse(raw){
       const value=nums.length===1||nums.length===2&&key.includes('# to #')?clean(nums.reduce((sum,n)=>sum+Number(n),0)/nums.length*(neg?-1:1)):null
       const step=10**-Math.max(0,...nums.map(n=>n.split('.')[1]?.length||0))/Math.max(1,nums.length)
       if(!advanced)group++
+      const source={tier,rolls,actual:nums[0]}
       if(seen.has(id)){
         const old=seen.get(id)
         if(nums.length===1&&old.key===key&&old.value!==null){
           old.value=clean(old.value+value)
           const shown=old.value*(neg?-1:1)
           old.text=text.replace(number,(text.startsWith('+')&&shown>=0?'+':'')+shown)
+          old.sources.push(source)
           old.group=id;old.combined=true;old.step=Math.min(step,old.step)
         }else miss.push(line)
         continue
       }
-      const m={id,text,key,value,step,group,kind:k,label:k===kind?label:k}
+      const m={id,sources:[source],text,key,value,step,group,kind:k,label:k===kind?label:k}
       mods.push(m);seen.set(id,m)
     }
   }
