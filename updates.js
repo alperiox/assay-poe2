@@ -1,8 +1,8 @@
 'use strict'
 const repo='alperiox/assay-poe2'
 const releases='https://github.com/'+repo+'/releases'
-const coffee='' // Public Buy Me a Coffee handle. Empty hides the link.
-const support=/^[A-Za-z0-9_-]{1,60}$/.test(coffee)?'https://www.buymeacoffee.com/'+coffee:null
+const coffee='assaypoe2' // Public Buy Me a Coffee handle. Empty hides the link.
+const support=/^[A-Za-z0-9_-]{1,60}$/.test(coffee)?'https://buymeacoffee.com/'+coffee:null
 function parse(tag){
   const m=typeof tag==='string'&&/^v?(\d{1,8})\.(\d{1,8})\.(\d{1,8})$/.exec(tag)
   return m?m.slice(1).map(Number):null

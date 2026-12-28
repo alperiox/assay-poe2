@@ -1,4 +1,4 @@
-ASSAY    /    1.2.0    /    Windows x64
+ASSAY    /    1.2.1    /    Windows x64
 
 Run Assay.exe from the extracted folder. Keep all its files together. No Python, Node installation or administrator rights are required for this build. Close any older price checker first so it releases its shortcut. This local build is unsigned.
 
@@ -24,6 +24,9 @@ Search trade and the shortcut reuse a single page. The six-second local cooldown
 
 UPDATES
 Assay makes one unauthenticated request to api.github.com per application launch to check alperiox/assay-poe2 for a newer stable release. Restoring from the tray does not repeat it. GitHub receives normal request metadata including your IP. No item, settings, account data or installed version is sent. Updates are downloaded and installed manually. Offline checks fail silently.
+
+SUPPORT
+Optional support for the developer is available at https://buymeacoffee.com/assaypoe2. All features are free.
 
 PRIVACY
 The app checks the foreground window title to scope the shortcut. A manual shortcut sends one Ctrl+Alt+C and reads the resulting clipboard text once. Clipboard reads the current text on request. The game process and game files are not read. The item is parsed locally. Trade links send the league, base, rarity or unique name, and selected filters to pathofexile2.com. Optional aggregate unique prices use api.poe2scout.com with the name, category, league and currency. Disable that lookup in Preferences. Settings and the isolated browser profile persist in the Assay app data directory. The app does not import browser cookies.

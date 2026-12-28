@@ -2,6 +2,10 @@
 
 A Windows desktop price checker for Path of Exile 2. Compare an item with official trade listings, adjust the rolls, and search again without opening another browser window.
 
+[Download for Windows](https://github.com/alperiox/assay-poe2/releases/latest) · [Buy Me a Coffee](https://buymeacoffee.com/assaypoe2)
+
+![Assay welcome screen with the item controls and trade pane](docs/images/welcome.png)
+
 ## Quick start
 
 1. Download the Windows x64 ZIP from [Releases](https://github.com/alperiox/assay-poe2/releases). Extract the whole folder and launch **Assay.exe**. The portable build is unsigned.
@@ -12,6 +16,20 @@ A Windows desktop price checker for Path of Exile 2. Compare an item with offici
 Try sample gloves to explore the filters without launching the game. You can also search exchange items by name or copy a stack to estimate its total value. Trade listings show asking prices. PoE2Scout estimates can lag the market.
 
 Closing the window hides Assay in the Windows notification area. Right-click the tray icon and select **Quit Assay** to exit.
+
+## Screenshots
+
+**Equipment** — Adjust each affix independently. The sample gloves show how Assay combines two Life rolls into one searchable total.
+
+![Sample gloves with four selected affixes and individual roll controls](docs/images/equipment.png)
+
+**Currency and runes** — Compare a single item with the value of the whole stack. The prices shown here are an example from a single league.
+
+![Exchange values for a stack of Armourer's Scrap in Exalted, Chaos and Divine Orbs](docs/images/currency.png)
+
+## Support
+
+If Assay saves you time pricing loot, you can [buy me a coffee](https://buymeacoffee.com/assaypoe2). Support is optional and every feature is free.
 
 ## Privacy and updates
 
