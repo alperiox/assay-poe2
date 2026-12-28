@@ -19,11 +19,15 @@ Closing the window hides Assay in the Windows notification area. Right-click the
 
 ## Screenshots
 
-**Equipment** — Adjust each affix independently. The sample gloves show how Assay combines two Life rolls into one searchable total.
+### Equipment
+
+Adjust each affix independently. The sample gloves show how Assay combines two Life rolls into one searchable total.
 
 ![Sample gloves with four selected affixes and individual roll controls](docs/images/equipment.png)
 
-**Currency and runes** — Compare a single item with the value of the whole stack. The prices shown here are an example from a single league.
+### Currency and runes
+
+Compare a single item with the value of the whole stack. The prices shown here are an example from a single league.
 
 ![Exchange values for a stack of Armourer's Scrap in Exalted, Chaos and Divine Orbs](docs/images/currency.png)
 

@@ -216,7 +216,7 @@ function drawRates(){
  for(const {currency,unit} of rates.rows){
    const row=document.createElement('tr')
    if(currency===prefs.currency)row.className='preferred'
-   for(const value of [currency,fmt(unit),valid?fmt(unit*qty):'—'])row.append(text('td',value))
+   for(const value of [currency,fmt(unit),valid?fmt(unit*qty):'N/A'])row.append(text('td',value))
    table.append(row)
  }
  $('quotes').replaceChildren(table)
